@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Builds every page of the NetClicks v2 preview from shared parts."""
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">'
-NAV = [('index.html', 'Home'), ('services.html', 'Services'), ('work.html', 'Work'), ('how-it-works.html', 'How it works'),
-       ('who-we-help.html', 'Who we help'), ('about.html', 'About'), ('faq.html', 'FAQ')]
+NAV = [('index.html', 'Home'), ('platforms.html', 'Platforms'), ('services.html', 'Services'), ('work.html', 'Work'), ('how-it-works.html', 'How it works'),
+       ('who-we-help.html', 'Who we help'), ('about.html', 'About'), ('dashboard-builder.html', 'Dashboard')]
 
 EXTRA = r"""
 .phero{padding:76px 0 36px}.phero h1{font-size:clamp(2.8rem,6vw,4.8rem);max-width:15ch}.phero p{color:var(--mute);font-size:1.18rem;max-width:56ch;margin-top:16px}
@@ -80,14 +80,14 @@ def page(fn, title, desc, body, js=''):
     open(fn, 'w').write(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>{title}</title><meta name="description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>{FONTS}
-<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css"></head><body>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css"><link rel="stylesheet" href="assets/magic.css"></head><body>
 <div class="preview">Preview of the new netclicksbyari.tech. The live site is unchanged.</div>
 <header><div class="wrap"><nav><a class="logo" href="index.html">NetClicks <i>by Ari</i></a><div class="nl">{nav}</div>
 <a class="btn btn-ink" href="apply.html" style="padding:.6em 1.15em;font-size:.9rem">Apply</a></nav></div></header>
 {body}
 <footer><div class="wrap">NetClicks by Ari · <a href="mailto:netclicksbyari@gmail.com">netclicksbyari@gmail.com</a> · Simple. Honest. Effective.<br>
-<span style="display:inline-flex;gap:16px;flex-wrap:wrap;margin-top:10px">{''.join(f'<a href="{h}">{t}</a>' for h,t in NAV)}<a href="apply.html">Apply</a></span></div></footer>
-<script>{JS}{js}</script></body></html>""")
+<span style="display:inline-flex;gap:16px;flex-wrap:wrap;margin-top:10px">{''.join(f'<a href="{h}">{t}</a>' for h,t in NAV)}<a href="faq.html">FAQ</a><a href="apply.html">Apply</a></span></div></footer>
+<script src="assets/magic.js"></script><script>{JS}{js}</script></body></html>""")
 
 CTA = """<section style="padding-top:0"><div class="wrap"><div class="ask rv" style="grid-template-columns:1fr auto;align-items:center">
 <div><div class="eyebrow" style="color:#a9a090">Ready?</div><h2 style="margin-top:10px">Two questions. <em>Then we talk.</em></h2></div>
@@ -191,5 +191,6 @@ src = open('/tmp/nc_body.html').read(); i = src.index('<section id="apply"'); ap
 ajs = open('/tmp/nc.js').read(); ajs = ajs[ajs.index('// apply funnel'):]
 page('apply.html', 'Apply | NetClicks by Ari', 'Two questions, then book a free discovery call with an audit of your site.', f"""
 <section class="phero" style="text-align:center"><div class="wrap"><div class="eyebrow">Apply</div><h1 style="margin:10px auto 0">See if we're <em>a fit.</em></h1></div></section>{ap.replace('style="padding-top:0"','style="padding-top:10px"')}""", ajs)
+exec(open('more.py').read())
 open('assets/extra.css', 'w').write(EXTRA)
 print('built')

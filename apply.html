@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Apply | NetClicks by Ari</title><meta name="description" content="Two questions, then book a free discovery call with an audit of your site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css"></head><body>
+<div class="preview">Preview of the new netclicksbyari.tech. The live site is unchanged.</div>
+<header><div class="wrap"><nav><a class="logo" href="index.html">NetClicks <i>by Ari</i></a><div class="nl"><a href="services.html">Services</a><a href="work.html">Work</a><a href="how-it-works.html">How it works</a><a href="who-we-help.html">Who we help</a><a href="about.html">About</a><a href="faq.html">FAQ</a></div>
+<a class="btn btn-ink" href="apply.html" style="padding:.6em 1.15em;font-size:.9rem">Apply</a></nav></div></header>
+
+<section class="phero" style="text-align:center"><div class="wrap"><div class="eyebrow">Apply</div><h1 style="margin:10px auto 0">See if we're <em>a fit.</em></h1></div></section><section id="apply" style="padding-top:10px"><div class="wrap"><div class="apply rv">
+<div class="eyebrow">Apply</div>
+<div id="a1"><h2 style="margin-top:10px">What kind of business <em>do you run?</em></h2>
+<div class="opts" data-step="1"><button class="opt">Builder or contractor</button><button class="opt">Home services or trades</button><button class="opt">Credit or financial</button><button class="opt">Other local business</button></div></div>
+<div id="a2" class="step2"><h2 style="margin-top:10px">What do you need <em>most?</em></h2>
+<div class="opts" data-step="2"><button class="opt">A new website</button><button class="opt">More leads</button><button class="opt">Ads that pay on results</button><button class="opt">All of it</button></div></div>
+<div id="a3" class="step2"><h2 style="margin-top:10px">Looks like <em>a fit.</em></h2><p style="color:var(--mute);margin:12px 0 22px">Pick a time for a free discovery call. I'll come with a quick audit of your site.</p><a class="btn btn-ink shine" id="book" href="https://cal.com/netclicksbyari">Book the call</a><p style="margin-top:14px;font-size:.9rem;color:var(--mute)">Or email <a href="mailto:netclicksbyari@gmail.com">netclicksbyari@gmail.com</a></p></div>
+</div></div></section>
+<footer><div class="wrap">NetClicks by Ari · <a href="mailto:netclicksbyari@gmail.com">netclicksbyari@gmail.com</a> · Simple. Honest. Effective.<br>
+<span style="display:inline-flex;gap:16px;flex-wrap:wrap;margin-top:10px"><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="how-it-works.html">How it works</a><a href="who-we-help.html">Who we help</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="apply.html">Apply</a></span></div></footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// drag sliders
+document.querySelectorAll('.ba').forEach(b=>{const top=b.querySelector('.top'),h=b.querySelector('.h');let auto=true,t0=performance.now();
+const set=p=>{p=Math.max(2,Math.min(98,p));top.style.clipPath=`inset(0 ${100-p}% 0 0)`;h.style.left=p+'%'};
+const mv=e=>{auto=false;const r=b.getBoundingClientRect();const x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;set(x/r.width*100)};
+b.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='mouse')mv(e)});b.addEventListener('touchmove',mv,{passive:true});
+const loop=t=>{if(auto)set(50+38*Math.sin((t-t0)/1400));requestAnimationFrame(loop)};requestAnimationFrame(loop)});
+// word swap
+document.querySelectorAll('.swap').forEach(s=>{const w=[...s.children];let i=0;setInterval(()=>{w[i].classList.remove('on');i=(i+1)%w.length;w[i].classList.add('on')},2000)});
+// sticky steps
+const sts=[...document.querySelectorAll('.ss .st')],scr=[...document.querySelectorAll('.screenx>div')];
+if(sts.length){addEventListener('scroll',()=>{let k=0;sts.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.55)k=i});sts.forEach((s,i)=>s.classList.toggle('on',i===k));scr.forEach((s,i)=>s.classList.toggle('on',i===k))},{passive:true});sts[0].classList.add('on');scr[0]&&scr[0].classList.add('on')}
+// lead flow dots
+const lf=document.querySelector('.lf svg');if(lf){const ps=[...lf.querySelectorAll('.pth')],g=lf.querySelector('#dots');const cls=['','b','c'];
+ps.forEach((p,k)=>{for(let j=0;j<4;j++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',5);c.setAttribute('class','dot '+cls[k]);c.dataset.k=k;c.dataset.o=j/4+k*.1;g.appendChild(c)}});
+const cnt=lf.querySelector('#booked');let n=0,last=0;
+const tk=t=>{[...g.children].forEach(c=>{const p=ps[c.dataset.k],L=p.getTotalLength(),u=((t/3200)+ +c.dataset.o)%1,pt=p.getPointAtLength(u*L);c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y)});if(t-last>800){last=t;n++;cnt.textContent=n+' booked'}requestAnimationFrame(tk)};requestAnimationFrame(tk)}
+// apply funnel
+const picks=[];document.querySelectorAll('.opts').forEach(g=>g.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{g.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));o.classList.add('on');picks[g.dataset.step-1]=o.textContent;
+setTimeout(()=>{if(g.dataset.step==='1'){a1.style.display='none';a2.classList.add('on')}else{a2.classList.remove('on');a3.classList.add('on');
+document.getElementById('book').href='https://cal.com/netclicksbyari?notes='+encodeURIComponent(picks.join(' / '))}},250)}));
+</script></body></html>

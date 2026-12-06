@@ -28,8 +28,8 @@ const loop=t=>{if(auto)set(50+38*Math.sin((t-t0)/1400));requestAnimationFrame(lo
 // word swap
 document.querySelectorAll('.swap').forEach(s=>{const w=[...s.children];let i=0;setInterval(()=>{w[i].classList.remove('on');i=(i+1)%w.length;w[i].classList.add('on')},2000)});
 // sticky steps
-const sts=[...document.querySelectorAll('.ss .st')],scr=[...document.querySelectorAll('.screenx>div')];
-if(sts.length){addEventListener('scroll',()=>{let k=0;sts.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.55)k=i});sts.forEach((s,i)=>s.classList.toggle('on',i===k));scr.forEach((s,i)=>s.classList.toggle('on',i===k))},{passive:true});sts[0].classList.add('on');scr[0]&&scr[0].classList.add('on')}
+const sts=[...document.querySelectorAll('.ss .st')],scrx=[...document.querySelectorAll('.screenx>div')];
+if(sts.length){addEventListener('scroll',()=>{let k=0;sts.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.55)k=i});sts.forEach((s,i)=>s.classList.toggle('on',i===k));scrx.forEach((s,i)=>s.classList.toggle('on',i===k))},{passive:true});sts[0].classList.add('on');scrx[0]&&scrx[0].classList.add('on')}
 // lead flow dots
 const lf=document.querySelector('.lf svg');if(lf){const ps=[...lf.querySelectorAll('.pth')],g=lf.querySelector('#dots');const cls=['','b','c'];
 ps.forEach((p,k)=>{for(let j=0;j<4;j++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',5);c.setAttribute('class','dot '+cls[k]);c.dataset.k=k;c.dataset.o=j/4+k*.1;g.appendChild(c)}});

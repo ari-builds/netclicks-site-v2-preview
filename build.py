@@ -99,11 +99,14 @@ def slider(before, after, l1='BEFORE', l2='NOW'):
 DEAD = '<div class="dead2"><div><div style="font-size:2.6rem">⚠︎</div><b>This site can\'t be reached</b>blumerhomes.ca took too long to respond.</div></div>'
 
 # ---------- index ----------
-b = open('/tmp/nc_body.html').read()
+b = open('src/nc_body.html').read()
+b = b.replace('<section id="rebuild"', open('src/flow_sec.html').read()+'<section id="rebuild"',1) + '<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script src="assets/flow.js"></script>'
 b = b.replace('href="#apply"', 'href="apply.html"').replace('href="#work">See the work', 'href="work.html">See the work')
 b = b.replace('<section id="work" style="padding-top:0"><div class="wrap">\n<div class="head rv"><div class="eyebrow">The work</div>',
               f'<section style="padding-top:0"><div class="wrap two"><div class="rv"><div class="eyebrow">Drag it</div><h2 style="margin:10px 0 14px">Same business. <em>New first impression.</em></h2><p style="color:var(--mute)">Grand Ascension\'s current site on the left, the upgrade we\'re building on the right.</p><a class="btn btn-line" style="margin-top:20px" href="work.html">See the case studies</a></div>{slider("before-ga.jpg","after-ga.jpg","NOW","UPGRADE")}</div></section>\n<section id="work" style="padding-top:0"><div class="wrap">\n<div class="head rv"><div class="eyebrow">The work</div>')
-page('index.html', 'NetClicks by Ari | Websites, leads and ads for service businesses', 'We build the site, fill your calendar with qualified leads, and run ads that only get paid when you do.', b, open('/tmp/nc.js').read())
+_i=b.index('</section>')+10
+b=b[:_i]+open('src/flow_sec.html').read()+b[_i:]+'<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script src="assets/flow.js"></script>'
+page('index.html', 'NetClicks by Ari | Websites, leads and ads for service businesses', 'We build the site, fill your calendar with qualified leads, and run ads that only get paid when you do.', b, open('src/nc.js').read())
 
 # ---------- services ----------
 page('services.html', 'Services | NetClicks by Ari', 'Websites that convert, lead gen and outreach, and result-based ads for service businesses.', f"""
@@ -187,10 +190,10 @@ page('faq.html', 'FAQ | NetClicks by Ari', 'Answers about websites, leads, resul
 
 # ---------- apply ----------
 import re
-src = open('/tmp/nc_body.html').read(); i = src.index('<section id="apply"'); ap = src[i:src.index('</section>', i) + 10]
-ajs = open('/tmp/nc.js').read(); ajs = ajs[ajs.index('// apply funnel'):]
+src = open('src/nc_body.html').read(); i = src.index('<section id="apply"'); ap = src[i:src.index('</section>', i) + 10]
+ajs = open('src/nc.js').read(); ajs = ajs[ajs.index('// apply funnel'):]
 page('apply.html', 'Apply | NetClicks by Ari', 'Two questions, then book a free discovery call with an audit of your site.', f"""
 <section class="phero" style="text-align:center"><div class="wrap"><div class="eyebrow">Apply</div><h1 style="margin:10px auto 0">See if we're <em>a fit.</em></h1></div></section>{ap.replace('style="padding-top:0"','style="padding-top:10px"')}""", ajs)
 exec(open('more.py').read())
-open('assets/extra.css', 'w').write(EXTRA)
+open('assets/extra.css', 'w').write(EXTRA+open('src/flow.css').read())
 print('built')

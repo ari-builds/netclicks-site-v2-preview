@@ -129,3 +129,75 @@ document.querySelectorAll('.pre button').forEach(b=>b.onclick=()=>{on=[...P[b.da
 bn.oninput=()=>{dn.textContent=bn.value||'Your Business';render()};
 document.querySelectorAll('#sw i').forEach(i=>i.onclick=()=>{document.querySelectorAll('#sw i').forEach(x=>x.classList.remove('on'));i.classList.add('on');document.getElementById('dash').style.setProperty('--a',i.dataset.c)});
 render();""")
+
+# ---------- onboarding (replaces apply.html) ----------
+OB_CSS = """
+.ob{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:0 40px 80px -50px rgba(0,0,0,.4);overflow:hidden}
+.ob-top{display:flex;justify-content:space-between;align-items:center;padding:18px 26px;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--mute)}
+.ob-prog{height:4px;background:var(--paper2)}.ob-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .5s cubic-bezier(.6,0,.2,1)}
+.ob-body{position:relative;min-height:470px}
+.q{position:absolute;inset:0;padding:34px 30px 100px;opacity:0;transform:translateX(40px);pointer-events:none;transition:opacity .45s,transform .45s cubic-bezier(.6,0,.2,1);overflow:auto}
+.q.on{opacity:1;transform:none;pointer-events:auto}.q.out{transform:translateX(-40px)}
+.q h2{font-size:clamp(1.6rem,3.6vw,2.3rem);line-height:1.1;margin-bottom:6px}.q .hint{color:var(--mute);margin-bottom:22px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:600px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:16px;padding:14px 16px;font:inherit;cursor:pointer;transition:all .2s}
+.opt:hover{border-color:var(--ink);transform:translateY(-2px)}.opt b{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:8px;background:#fff;border:1px solid var(--line);font-size:.8rem}
+.opt.sel{background:var(--ink);color:#fff;border-color:var(--ink)}.opt.sel b{background:var(--acc);border-color:var(--acc);color:#fff}
+.opt small{display:block;opacity:.7;font-size:.8rem}
+.fld{display:grid;gap:12px}.fld label{display:grid;gap:6px;font-size:.88rem;font-weight:600}.fld input,.fld textarea{font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper)}.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--acc)}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.two2{grid-template-columns:1fr}}
+.ob-nav{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:16px 26px;background:linear-gradient(transparent,#fff 30%)}
+.ob-nav button{font:inherit;border:0;cursor:pointer;border-radius:999px;padding:13px 24px;font-weight:600}.ob-back{background:none;color:var(--mute)}.ob-next{background:var(--ink);color:#fff}.ob-next:disabled{opacity:.3;cursor:default}
+.ob-err{color:#c0392b;font-size:.88rem;margin-top:10px;min-height:1.2em}
+.recs{display:grid;gap:10px;margin:18px 0}.rec{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--paper);border:1px solid var(--line);opacity:0;transform:translateY(10px);animation:recin .5s forwards}
+.rec i{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--acc);color:#fff;font-style:normal;font-weight:700}
+@keyframes recin{to{opacity:1;transform:none}}
+.done-ck{width:84px;height:84px;margin:10px auto 18px;display:block}.done-ck circle,.done-ck path{fill:none;stroke:var(--green);stroke-width:4;stroke-dasharray:1;stroke-dashoffset:1;animation:drw 1s forwards}.done-ck path{animation-delay:.5s}
+@keyframes drw{to{stroke-dashoffset:0}}
+"""
+EXTRA += OB_CSS
+OB_JS = r"""
+const Q=[
+ {k:'Business type',t:'What kind of business do you run?',h:'So we know which playbook fits.',o:[['Builder or contractor','Homes, renos, infill, commercial'],['Home services trade','Roofing, HVAC, landscaping, cleaning…'],['Credit or financial services','Credit repair, mortgage, insurance'],['Other service business','Something else, tell us later']]},
+ {k:'Main goal',t:'What do you need most right now?',h:'Pick all that apply.',m:1,o:[['More booked jobs'],['A website that converts'],['Ads I only pay for when they work'],['Every call and text answered'],['More 5-star reviews'],['A dashboard to see it all']]},
+ {k:'Average job value',t:'What is a typical job worth to you?',h:'This decides whether result-based ads make sense.',o:[['Under $1,000'],['$1,000 to $5,000'],['$5,000 to $25,000'],['$25,000+']]},
+ {k:'Where leads come from',t:'Where do most of your customers come from today?',h:'Pick all that apply.',m:1,o:[['Referrals and word of mouth'],['Google search or Maps'],['Facebook or Instagram'],['Paid ads'],['Door hangers or mail'],['Honestly not sure']]},
+ {k:'Biggest blocker',t:'What is holding growth back most?',h:'Be honest. This is where we start.',o:[['Not enough leads'],['Leads come in but don’t close'],['I can’t answer fast enough'],['My site looks outdated or doesn’t exist'],['No time to do marketing']]},
+ {k:'Capacity',t:'How many more jobs could you take a month?',h:'No point sending leads you can’t handle.',o:[['1 to 5'],['6 to 15'],['16 to 40'],['40+']]},
+ {k:'Timeline',t:'When do you want to start?',h:'',o:[['Ready now'],['Within a month'],['Just exploring']]},
+ {k:'_details',t:'Where do you work?',h:'Your area and current site, if you have one.',f:[['Where you work','City, state or province','text',1],['Website','yourbusiness.com (optional)','text',0]]},
+ {k:'_contact',t:'Who should Ari reach out to?',h:'Calls happen on weekends. You’ll hear back within 2 days.',f:[['name','Your name','text',1],['business','Business name','text',1],['phone','Phone','tel',0],['email','Email','email',0]]},
+];
+const A={},body=document.querySelector('.ob-body'),bar=document.querySelector('.ob-prog i'),cnt=document.querySelector('.ob-count'),next=document.querySelector('.ob-next'),back=document.querySelector('.ob-back'),err=document.querySelector('.ob-err');let i=0;
+body.innerHTML=Q.map((q,n)=>`<div class="q" data-n="${n}"><h2>${q.t}</h2><p class="hint">${q.h}</p>`+(q.o?`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-v="${o[0]}"><b>${String.fromCharCode(65+j)}</b><span>${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</span></button>`).join('')}</div>`:`<div class="fld">${q.k==='_contact'?'<div class="two2">':''}${q.f.map(f=>`<label>${f[1].replace(' (optional)','')}${f[3]?'':' <span style="font-weight:400;color:var(--mute)">(optional)</span>'}<input name="${f[0]}" type="${f[2]}" placeholder="${f[1]}" ${f[2]==='tel'?'autocomplete="tel"':''}></label>`).join('')}${q.k==='_contact'?'</div><p class="hint" style="margin:0">Phone or email, at least one.</p><input name="company_fax" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px">':''}</div>`)+`</div>`).join('')+`<div class="q" data-n="${Q.length}" id="res"></div>`;
+const qs=[...body.querySelectorAll('.q')];
+function valid(){const q=Q[i];if(!q)return true;if(q.o)return (A[q.k]||[]).length>0;const el=qs[i];if(q.k==='_contact'){const v=n=>el.querySelector(`[name=${n}]`).value.trim();return v('name')&&v('business')&&(v('phone')||/\S+@\S+\.\S+/.test(v('email')))}return [...el.querySelectorAll('input')].every((x,j)=>!q.f[j][3]||x.value.trim())}
+function show(n,dir=1){qs.forEach((q,k)=>{q.classList.toggle('on',k===n);q.classList.toggle('out',k<n)});i=n;bar.style.width=(n/Q.length*100)+'%';cnt.textContent=n<Q.length?`${n+1} of ${Q.length}`:'Done';back.style.visibility=n>0&&n<Q.length?'visible':'hidden';next.style.display=n<Q.length?'':'none';next.textContent=n===Q.length-1?'See my plan →':'Next →';next.disabled=!valid();err.textContent='';const f=qs[n].querySelector('input');if(f&&innerWidth>700)setTimeout(()=>f.focus(),300)}
+body.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const q=Q[i];if(q.m){b.classList.toggle('sel');A[q.k]=[...qs[i].querySelectorAll('.opt.sel')].map(x=>x.dataset.v)}else{qs[i].querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));A[q.k]=[b.dataset.v];setTimeout(()=>go(),280)}next.disabled=!valid()});
+body.addEventListener('input',()=>next.disabled=!valid());
+body.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(valid())go()}});
+document.addEventListener('keydown',e=>{const q=Q[i];if(!q||!q.o||e.target.tagName==='INPUT')return;const j=e.key.toUpperCase().charCodeAt(0)-65;const b=qs[i].querySelectorAll('.opt')[j];if(e.key.length===1&&b)b.click()});
+function plan(){const r=[],g=A['Main goal']||[],v=(A['Average job value']||[''])[0],bl=(A['Biggest blocker']||[''])[0],t=(A['Business type']||[''])[0];
+ if(v==='$5,000 to $25,000'||v==='$25,000+')r.push(['$','Result-based ads','Your jobs are big enough that we can run ads and get paid only when they turn into work.']);
+ if(t==='Builder or contractor')r.push(['P','Permit Watch','Early signals of who is about to build in your area, sent to you weekly.']);
+ if(t==='Credit or financial services')r.push(['C','Credit Watch','Public-record signals turned into mail that brings people to a branded page.']);
+ if(g.includes('A website that converts')||bl.startsWith('My site'))r.push(['W','A new website','Fast, mobile-first, built to get calls, with a chat assistant that answers 24/7.']);
+ if(g.includes('Every call and text answered')||bl.startsWith('I can'))r.push(['T','Missed-call text-back','Every missed call gets a text back in seconds so the lead doesn’t go to the next guy.']);
+ if(g.includes('More 5-star reviews'))r.push(['★','Review engine','Happy customers get a review request at the right moment.']);
+ if(g.includes('A dashboard to see it all'))r.push(['D','Your own dashboard','Leads, calls, jobs and revenue in one place.']);
+ if(bl.startsWith('Leads come in'))r.push(['F','Follow-up system','Automatic follow-ups so quotes don’t go cold.']);
+ if(!r.length)r.push(['A','Free audit call','We look at your site and lead flow and tell you the first thing to fix.']);return r.slice(0,4)}
+async function go(){if(!valid()){err.textContent='Please fill in the required fields.';return}
+ const q=Q[i];if(q&&!q.o){qs[i].querySelectorAll('input').forEach(x=>{if(x.name!=='company_fax'&&q.k==='_details')A[x.name]=x.value.trim()})}
+ if(i<Q.length-1){show(i+1);return}
+ const el=qs[i],val=n=>el.querySelector(`[name=${n}]`).value.trim(),recs=plan();next.disabled=true;next.textContent='Sending…';
+ const payload={name:val('name'),business:val('business'),phone:val('phone'),email:val('email'),company_fax:val('company_fax'),answers:A,recommendation:recs.map(r=>r[1]).join(', ')};
+ try{const r=await fetch('https://superagent-bd01ce0e.base44.app/functions/siteLead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const j=await r.json();if(!r.ok)throw new Error(j.error||'x')}
+ catch(e){next.disabled=false;next.textContent='Try again →';err.innerHTML='That didn’t send. Email <a href="mailto:netclicksbyari@gmail.com">netclicksbyari@gmail.com</a> instead.';return}
+ const res=document.getElementById('res');res.innerHTML=`<svg class="done-ck" viewBox="0 0 84 84"><circle cx="42" cy="42" r="38" pathLength="1"/><path d="M26 43l11 11 21-23" pathLength="1"/></svg><h2 style="text-align:center">Thanks, ${payload.name.split(' ')[0]}. Here’s where we’d start.</h2><p class="hint" style="text-align:center">Based on your answers. Ari will confirm on a quick weekend call.</p><div class="recs">${recs.map((r,k)=>`<div class="rec" style="animation-delay:${.3+k*.15}s"><i>${r[0]}</i><div><b>${r[1]}</b><p style="color:var(--mute);margin:2px 0 0">${r[2]}</p></div></div>`).join('')}</div><p style="text-align:center;color:var(--mute)">You’ll hear back within 2 days at ${payload.phone||payload.email}.</p>`;show(Q.length)}
+next.onclick=go;back.onclick=()=>show(Math.max(0,i-1),-1);show(0);
+"""
+page('apply.html', 'Apply | NetClicks by Ari', 'Nine quick questions, then a plan for your business and a free weekend call.', """
+<section class="phero" style="text-align:center;padding-bottom:20px"><div class="wrap"><div class="eyebrow">Apply</div><h1 style="margin:10px auto 0">See if we're <em>a fit.</em></h1><p style="color:var(--mute);max-width:46ch;margin:14px auto 0">Nine quick questions, about 90 seconds. You get a starting plan right away.</p></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="ob"><div class="ob-top"><span>NetClicks onboarding</span><span class="ob-count">1 of 9</span></div><div class="ob-prog"><i></i></div><div class="ob-body"></div>
+<div class="ob-nav" style="position:relative;background:#fff;border-top:1px solid var(--line)"><button class="ob-back">← Back</button><div class="ob-err"></div><button class="ob-next" disabled>Next →</button></div></div></div></section>""", OB_JS)

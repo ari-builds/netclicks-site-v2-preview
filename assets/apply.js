@@ -14,7 +14,7 @@ const Q=[
  {k:'Main goal',t:'What do you need most?',h:'Pick all that apply.',m:1,o:[['More booked jobs','',['book']],['A website that converts','',['site']],['Every call and text answered','',['text']],['More 5-star reviews','',['review']]]},
  {k:'Average job value',t:'What is a typical job worth?',h:'This decides how we get paid.',o:[['Under $1,000'],['$1,000 to $5,000'],['$5,000 to $25,000'],['$25,000+']]},
  {k:'Jobs now',w:()=>fixed(),t:'How many jobs do you get a month right now?',h:'Not sure? That’s fine. Pick it and we’ll start you on our lowest tier, then adjust after your free audit.',o:[['0 to 5'],['6 to 15'],['16 to 30'],['30+'],['Not sure']]},
- {k:'Jobs wanted',w:()=>fixed(),t:'How many jobs a month can you handle?',h:'Be real about your crew. We aim for what you can actually take on.',o:[['Up to 10'],['10 to 20'],['20 to 40'],['40+']]},
+ {k:'Jobs wanted',t:'How many jobs a month can you handle?',h:'Be real about your crew. We aim for what you can actually take on.',o:[['Up to 10'],['10 to 20'],['20 to 40'],['40+']]},
  {k:'Biggest blocker',t:'What holds growth back most?',h:'Be honest. This is where we start.',o:[['Not enough leads','',['mail']],['Leads don’t close','',['book']],['I can’t answer fast enough','',['text']],['My site is outdated or missing','',['site']]]},
  {k:'Timeline',t:'When do you want to start?',h:'',o:[['Ready now'],['Within a month'],['Just exploring']]},
  {k:'_contact',t:'Where should Ari send your plan?',h:'Calls happen on weekends. You’ll hear back within 2 days.',f:[['name','Your name','text',1],['business','Business name','text',1],['phone','Phone','tel',0],['email','Email','email',0],['Where you work','City, state or province','text',1],['Website','yourbusiness.com','text',0]]},

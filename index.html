@@ -91,17 +91,12 @@
 <details><summary>Who do you work with?</summary><p>Service businesses with owners who want to grow: builders, trades, home services, credit and financial services. Not people shopping for the cheapest option.</p></details>
 <details><summary>Do I own my site?</summary><p>Yes. Domain, content and accounts are yours.</p></details>
 <details><summary>What if it doesn't work?</summary><p>We have a money-back satisfaction guarantee when you do your part. We never overpromise and we never lie.</p></details>
-<details><summary>Why apply instead of just booking?</summary><p>Two quick questions make sure we can actually help before either of us spends time on a call.</p></details>
+<details><summary>Why apply instead of just booking?</summary><p>A few quick questions make sure we can actually help before either of us spends time on a call.</p></details>
 </div></section>
 
-<section id="apply" style="padding-top:0"><div class="wrap"><div class="apply rv">
-<div class="eyebrow">Apply</div>
-<div id="a1"><h2 style="margin-top:10px">What kind of business <em>do you run?</em></h2>
-<div class="opts" data-step="1"><button class="opt">Builder or contractor</button><button class="opt">Home services or trades</button><button class="opt">Credit or financial</button><button class="opt">Other local business</button></div></div>
-<div id="a2" class="step2"><h2 style="margin-top:10px">What do you need <em>most?</em></h2>
-<div class="opts" data-step="2"><button class="opt">A new website</button><button class="opt">More leads</button><button class="opt">Ads that pay on results</button><button class="opt">All of it</button></div></div>
-<div id="a3" class="step2"><h2 style="margin-top:10px">Looks like <em>a fit.</em></h2><p style="color:var(--mute);margin:12px 0 22px">Pick a time for a free discovery call. I'll come with a quick audit of your site.</p><a class="btn btn-ink shine" id="book" href="https://cal.com/netclicksbyari">Book the call</a><p style="margin-top:14px;font-size:.9rem;color:var(--mute)">Or email <a href="mailto:netclicksbyari@gmail.com">netclicksbyari@gmail.com</a></p></div>
-</div></div></section>
+<section id="apply"><div class="wrap" style="text-align:center"><div class="eyebrow">Apply</div><h2 style="margin:10px auto 0">See if we're <em>a fit.</em></h2><p style="color:var(--mute);max-width:48ch;margin:14px auto 22px">A few quick questions, about 60 seconds. Your plan builds as you answer.</p></div></section><section style="padding-top:0" id="apply-form"><div class="wrap"><div class="obw"><div class="ob"><div class="ob-top"><span>NetClicks onboarding</span><span class="ob-count" aria-live="polite">Step 1 of 6</span></div><div class="ob-prog"><i></i></div><div class="ob-body"></div>
+<div class="ob-nav"><button class="ob-back">← Back</button><div class="ob-err" aria-live="polite"></div><button class="ob-next" disabled>Next →</button></div><p class="ob-alt">Rather just talk? Email <a href="mailto:netclicksbyari@gmail.com">netclicksbyari@gmail.com</a></p></div>
+<aside class="obplan" aria-live="polite"><h3>Your plan</h3><small>Builds as you answer</small><div class="pl-items"></div><div class="pl-price">How we’d charge<strong></strong></div></aside></div></div></section>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script src="assets/flow.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script src="assets/flow.js"></script>
 <footer><div class="wrap">NetClicks by Ari · <a href="mailto:netclicksbyari@gmail.com">netclicksbyari@gmail.com</a> · Simple. Honest. Effective.<br>
@@ -144,8 +139,4 @@ let tmr;document.querySelectorAll('#qs button').forEach(b=>b.onclick=()=>{docume
 const txt=b.dataset.a,ans=document.getElementById('ans');let i=0;
 const hl=s=>s.replace(/(\d[\d,]*\+?|\$0|nothing|Month to month|in writing|own the domain)/g,'<mark>$1</mark>');
 tmr=setInterval(()=>{i+=2;ans.innerHTML=hl(txt.slice(0,i))+'<span class="caret"></span>';if(i>=txt.length)clearInterval(tmr)},18)});
-// apply funnel
-const picks=[];document.querySelectorAll('.opts').forEach(g=>g.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{g.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));o.classList.add('on');picks[g.dataset.step-1]=o.textContent;
-setTimeout(()=>{if(g.dataset.step==='1'){a1.style.display='none';a2.classList.add('on')}else{a2.classList.remove('on');a3.classList.add('on');
-document.getElementById('book').href='https://cal.com/netclicksbyari?notes='+encodeURIComponent(picks.join(' / '))}},250)}));
-</script><script src="assets/ui.js" defer></script></body></html>
+</script><script src="assets/apply.js"></script><script src="assets/ui.js" defer></script></body></html>

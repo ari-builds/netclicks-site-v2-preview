@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds every page of the NetClicks v2 preview from shared parts."""
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">'
-NAV = [('index.html', 'Home'), ('platforms.html', 'Platforms'), ('services.html', 'Services'), ('work.html', 'Work'), ('partners.html', 'Partners'), ('how-it-works.html', 'How it works'),
+NAV = [('index.html', 'Home'), ('platforms.html', 'Platforms'), ('services.html', 'Services'), ('work.html', 'Work'), ('partners.html', 'Partners'), ('giving-back.html', 'Giving back'), ('how-it-works.html', 'How it works'),
        ('who-we-help.html', 'Who we help'), ('about.html', 'About'), ('dashboard-builder.html', 'Dashboard')]
 
 EXTRA = r"""

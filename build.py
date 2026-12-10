@@ -87,7 +87,7 @@ def page(fn, title, desc, body, js=''):
 {body}
 <footer><div class="wrap">NetClicks by Ari · <a href="mailto:netclicksbyari@gmail.com">netclicksbyari@gmail.com</a> · Simple. Honest. Effective.<br>
 <span style="display:inline-flex;gap:16px;flex-wrap:wrap;margin-top:10px">{''.join(f'<a href="{h}">{t}</a>' for h,t in NAV)}<a href="faq.html">FAQ</a><a href="apply.html">Apply</a></span><div class="pref-source" style="margin-top:14px;min-height:40px"><div google-add-preferred-source-btn data-theme="dark"></div><a class="pref-fallback" href="https://www.google.com/preferences/source?q=netclicksbyari.tech" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:inherit;text-decoration:underline;text-underline-offset:4px">Add us as a preferred source on Google</a></div></div></footer>
-<script src="assets/magic.js"></script><script>{JS}{js}</script><script src="assets/ui.js" defer></script></body></html>""")
+<script src="assets/magic.js"></script><script>{JS}{js}</script><script src="assets/ui.js" defer></script><script src="assets/pref.js" data-domain="netclicksbyari.tech" defer></script></body></html>""")
 
 CTA = """<section style="padding-top:0"><div class="wrap"><div class="ask rv" style="grid-template-columns:1fr auto;align-items:center">
 <div><div class="eyebrow" style="color:#a9a090">Ready?</div><h2 style="margin-top:10px">Two questions. <em>Then we talk.</em></h2></div>

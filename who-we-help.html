@@ -31,4 +31,4 @@ const lf=document.querySelector('.lf svg');if(lf){const ps=[...lf.querySelectorA
 ps.forEach((p,k)=>{for(let j=0;j<4;j++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',5);c.setAttribute('class','dot '+cls[k]);c.dataset.k=k;c.dataset.o=j/4+k*.1;g.appendChild(c)}});
 const cnt=lf.querySelector('#booked');let n=0,last=0;
 const tk=t=>{[...g.children].forEach(c=>{const p=ps[c.dataset.k],L=p.getTotalLength(),u=((t/3200)+ +c.dataset.o)%1,pt=p.getPointAtLength(u*L);c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y)});if(t-last>800){last=t;n++;cnt.textContent=n+' booked'}requestAnimationFrame(tk)};requestAnimationFrame(tk)}
-</script><script src="assets/ui.js" defer></script></body></html>
+</script><script src="assets/ui.js" defer></script><script src="assets/pref.js" data-domain="netclicksbyari.tech" defer></script></body></html>

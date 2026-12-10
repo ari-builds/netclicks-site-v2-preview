@@ -59,4 +59,4 @@ const ph=document.getElementById('ph');const seq=[['miss','Missed call · 2:14 P
 function step(){if(si>=seq.length){setTimeout(()=>{[...ph.querySelectorAll('.bub')].forEach(b=>b.remove());si=0;step()},3200);return}const[k,t]=seq[si++],b=document.createElement('div');b.className='bub '+k;b.textContent=t;ph.appendChild(b);setTimeout(step,1700)}step();
 const starEls=[...document.querySelectorAll('#st i')];let sn=0;setInterval(()=>{sn=(sn+1)%7;starEls.forEach((s,i)=>s.classList.toggle('on',i<sn))},650);
 const pb=document.getElementById('pb');[22,30,28,41,38,52,60,71].forEach(h=>{const i=document.createElement('i');pb.appendChild(i);setTimeout(()=>i.style.height=h+'%',200)});
-</script><script src="assets/ui.js" defer></script></body></html>
+</script><script src="assets/ui.js" defer></script><script src="assets/pref.js" data-domain="netclicksbyari.tech" defer></script></body></html>

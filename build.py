@@ -80,7 +80,7 @@ def page(fn, title, desc, body, js=''):
     open(fn, 'w').write(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>{title}</title><meta name="description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>{FONTS}
-<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css"><link rel="stylesheet" href="assets/magic.css"><link rel="stylesheet" href="assets/ui.css"><script async src="https://news.google.com/swg/js/v1/publisher.js"></script><style>.pref-source [google-add-preferred-source-btn]:not(:empty)+.pref-fallback{display:none!important}</style></head><body data-site="netclicks">
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css"><link rel="stylesheet" href="assets/magic.css"><link rel="stylesheet" href="assets/ui.css"><script async src="https://news.google.com/swg/js/v1/publisher.js"></script></head><body data-site="netclicks">
 <div class="preview">Preview of the new netclicksbyari.tech. The live site is unchanged.</div>
 <header><div class="wrap"><nav><a class="logo" href="index.html">NetClicks <i>by Ari</i></a><div class="nl">{nav}</div>
 <a class="btn btn-ink" href="apply.html" style="padding:.6em 1.15em;font-size:.9rem">Apply</a></nav></div></header>

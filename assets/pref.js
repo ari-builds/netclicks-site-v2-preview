@@ -16,7 +16,7 @@
   +'.gcard a{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 18px;border-radius:999px;background:#1a73e8;color:#fff!important;font:600 14.5px/1 Inter,system-ui,sans-serif;text-decoration:none}.gcard a:hover{background:#1765cc}'
   +'@media(max-width:480px){.gcard{align-items:flex-start;padding:14px}.gcard a{width:100%;justify-content:center}}'
   +'@keyframes gpring{0%{opacity:.7;transform:scale(.85)}70%,100%{opacity:0;transform:scale(1.35)}}'
-  +'.menu-open .gpref,.gpref.hide{opacity:0;pointer-events:none}'
+  +'.menu-open .gpref,.nc-menu-open .gpref,.cw.open ~ .gpref,.gpref.hide{opacity:0;visibility:hidden;pointer-events:none}'
   +'@media(max-width:760px){.gpref{left:12px;bottom:14px;height:44px;padding:0 14px 0 6px;font-size:14px;gap:8px}.gpref .g{width:32px;height:32px}.gpref .t small{display:none}}'
   +'@media(prefers-reduced-motion:reduce){.gpref .g:after{animation:none}.gpref{transition:none}}';
   var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);

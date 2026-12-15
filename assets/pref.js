@@ -39,5 +39,12 @@
     if(/prefdebug/.test(location.search)){var R=function(e){if(!e)return null;var q=e.getBoundingClientRect();return [Math.round(q.left),Math.round(q.top),Math.round(q.right),Math.round(q.bottom)]};
       document.documentElement.setAttribute('data-rects',JSON.stringify({vw:innerWidth,vh:innerHeight,pref:R(a),chat:R(document.querySelector('.cw-btn')),sticky:R(st),sw:document.documentElement.scrollWidth}));}
   }
-  addEventListener('resize',place);setInterval(place,800);setTimeout(place,300);place();
+  addEventListener('resize',place);
+  if(window.MutationObserver){
+    var observer=new MutationObserver(place);
+    observer.observe(document.body,{attributes:true,attributeFilter:['class']});
+    var chat=document.querySelector('.cw');
+    if(chat)observer.observe(chat,{attributes:true,attributeFilter:['class']});
+  }
+  setInterval(place,800);setTimeout(place,300);place();
 })();

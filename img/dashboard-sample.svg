@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbf9f4"/>
+      <stop offset="100%" stop-color="#f5f0e6"/>
+    </linearGradient>
+    <linearGradient id="accGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5b4bdb"/>
+      <stop offset="100%" stop-color="#ec5a8a"/>
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="1200" height="800" fill="url(#bgGrad)"/>
+
+  <!-- Dashboard container -->
+  <g transform="translate(40, 30)">
+    <!-- Header -->
+    <rect x="0" y="0" width="1120" height="740" rx="24" fill="#fff" stroke="#dcd2c0" stroke-width="1"/>
+
+    <!-- Dashboard header -->
+    <rect x="0" y="0" width="1120" height="80" rx="24" fill="#fbf9f4" stroke="none"/>
+    <text x="30" y="52" font-family="Instrument Serif, Georgia, serif" font-size="28" font-weight="400" fill="#17150f">Blumer Homes</text>
+    <rect x="1000" y="22" width="90" height="36" rx="18" fill="url(#accGrad)"/>
+    <text x="1045" y="46" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">Live</text>
+    <text x="1045" y="62" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#fff" text-anchor="middle" opacity="0.8">sample data</text>
+
+    <!-- Grid of widgets -->
+    <!-- Row 1: Leads this week (wide) + Missed calls texted back -->
+    <g transform="translate(20, 100)">
+      <!-- Leads this week -->
+      <rect x="0" y="0" width="540" height="180" rx="16" fill="#fff" stroke="#dcd2c0" stroke-width="1"/>
+      <text x="20" y="30" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" text-transform="uppercase" letter-spacing="1.5" fill="#6e675b">Leads this week</text>
+      <text x="20" y="100" font-family="Instrument Serif, Georgia, serif" font-size="64" font-weight="400" fill="#5b4bdb">34</text>
+      <text x="20" y="130" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6e675b">+18% vs last week</text>
+      <!-- Sparkline -->
+      <path d="M20,155 Q100,130 180,140 Q260,150 340,110 Q420,70 500,50" stroke="url(#accGrad)" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <g transform="translate(580, 100)">
+      <!-- Missed calls texted back -->
+      <rect x="0" y="0" width="520" height="180" rx="16" fill="#fff" stroke="#dcd2c0" stroke-width="1"/>
+      <text x="20" y="30" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" text-transform="uppercase" letter-spacing="1.5" fill="#6e675b">Missed calls texted back</text>
+      <g transform="translate(420, 90)">
+        <circle cx="0" cy="0" r="50" fill="none" stroke="#dcd2c0" stroke-width="9"/>
+        <circle cx="0" cy="0" r="50" fill="none" stroke="url(#accGrad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="26"/>
+        <text x="0" y="10" font-family="Instrument Serif, Georgia, serif" font-size="32" font-weight="400" fill="#17150f" text-anchor="middle">12/12</text>
+        <text x="0" y="40" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#6e675b" text-anchor="middle">answered in under 30 sec</text>
+      </g>
+    </g>
+
+    <!-- Row 2: Booked this week + Revenue by week (wide) -->
+    <g transform="translate(20, 300)">
+      <!-- Booked this week -->
+      <rect x="0" y="0" width="540" height="180" rx="16" fill="#fff" stroke="#dcd2c0" stroke-width="1"/>
+      <text x="20" y="30" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" text-transform="uppercase" letter-spacing="1.5" fill="#6e675b">Booked this week</text>
+      <!-- Week days -->
+      <g transform="translate(20, 50)">
+        <g transform="translate(0, 0)">
+          <rect x="0" y="0" width="56" height="56" rx="8" fill="#5b4bdb"/>
+          <text x="28" y="36" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+          <text x="28" y="70" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#6e675b" text-anchor="middle">M</text>
+        </g>
+        <g transform="translate(66, 0)">
+          <rect x="0" y="0" width="56" height="56" rx="8" fill="#5b4bdb"/>
+          <text x="28" y="36" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+          <text x="28" y="70" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#6e675b" text-anchor="middle">T</text>
+        </g>
+        <g transform="translate(132, 0)">
+          <rect x="0" y="0" width="56" height="56" rx="8" fill="#f5f0e6"/>
+          <text x="28" y="36" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#6e675b" text-anchor="middle">W</text>
+        </g>
+        <g transform="translate(198, 0)">
+          <rect x="0" y="0" width="56" height="56" rx="8" fill="#5b4bdb"/>
+          <text x="28" y="36" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+          <text x="28" y="70" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#6e675b" text-anchor="middle">T</text>
+        </g>
+        <g transform="translate(264, 0)">
+          <rect x="0" y="0" width="56" height="56" rx="8" fill="#5b4bdb"/>
+          <text x="28" y="36" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+          <text x="28" y="70" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#6e675b" text-anchor="middle">F</text>
+        </g>
+        <g transform="translate(330, 0)">
+          <rect x="0" y="0" width="56" height="56" rx="8" fill="#f5f0e6"/>
+          <text x="28" y="36" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#6e675b" text-anchor="middle">S</text>
+        </g>
+        <g transform="translate(396, 0)">
+          <rect x="0" y="0" width="56" height="56" rx="8" fill="#f5f0e6"/>
+          <text x="28" y="36" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#6e675b" text-anchor="middle">S</text>
+        </g>
+      </g>
+      <text x="20" y="160" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#6e675b">8 jobs on the calendar</text>
+    </g>
+
+    <g transform="translate(580, 300)">
+      <!-- Revenue by week -->
+      <rect x="0" y="0" width="520" height="180" rx="16" fill="#fff" stroke="#dcd2c0" stroke-width="1"/>
+      <text x="20" y="30" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" text-transform="uppercase" letter-spacing="1.5" fill="#6e675b">Revenue by week</text>
+      <!-- Bars -->
+      <g transform="translate(20, 50)">
+        <rect x="0" y="80" width="50" height="30" rx="5 5 0 0" fill="#5b4bdb" opacity="0.85"/>
+        <rect x="67" y="50" width="50" height="60" rx="5 5 0 0" fill="#5b4bdb" opacity="0.85"/>
+        <rect x="134" y="56" width="50" height="54" rx="5 5 0 0" fill="#5b4bdb" opacity="0.85"/>
+        <rect x="201" y="32" width="50" height="78" rx="5 5 0 0" fill="#5b4bdb" opacity="0.85"/>
+        <rect x="268" y="24" width="50" height="86" rx="5 5 0 0" fill="#5b4bdb" opacity="0.85"/>
+        <rect x="335" y="16" width="50" height="94" rx="5 5 0 0" fill="#5b4bdb" opacity="0.85"/>
+        <rect x="402" y="18" width="50" height="92" rx="5 5 0 0" fill="#5b4bdb" opacity="0.85"/>
+        <rect x="469" y="8" width="50" height="102" rx="5 5 0 0" fill="#5b4bdb" opacity="0.85"/>
+      </g>
+      <text x="20" y="160" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#6e675b">8 weeks · trending up</text>
+    </g>
+
+    <!-- Row 3: Ad spend vs jobs + Permit feed (wide) -->
+    <g transform="translate(20, 500)">
+      <!-- Ad spend vs jobs -->
+      <rect x="0" y="0" width="540" height="180" rx="16" fill="#fff" stroke="#dcd2c0" stroke-width="1"/>
+      <text x="20" y="30" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" text-transform="uppercase" letter-spacing="1.5" fill="#6e675b">Ad spend vs jobs</text>
+      <svg x="20" y="50" width="500" height="90" viewBox="0 0 220 80">
+        <path d="M0 60 L40 54 L80 56 L120 40 L160 36 L220 22" fill="none" stroke="url(#accGrad)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="300" stroke-dashoffset="0"/>
+        <path d="M0 70 L40 66 L80 62 L120 58 L160 50 L220 46" fill="none" stroke="#dcd2c0" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="300" stroke-dashoffset="0"/>
+      </svg>
+      <text x="20" y="160" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#6e675b">Colour: jobs won. Grey: spend, paid only on results.</text>
+    </g>
+
+    <g transform="translate(580, 500)">
+      <!-- Permit feed -->
+      <rect x="0" y="0" width="520" height="180" rx="16" fill="#fff" stroke="#dcd2c0" stroke-width="1"/>
+      <text x="20" y="30" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" text-transform="uppercase" letter-spacing="1.5" fill="#6e675b">Permit feed</text>
+      <g transform="translate(20, 50)">
+        <rect x="0" y="0" width="480" height="38" rx="12" fill="#f5f0e6"/>
+        <text x="20" y="26" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#17150f">Glendale · Residential improvement · $460K</text>
+      </g>
+      <g transform="translate(20, 98)">
+        <rect x="0" y="0" width="480" height="38" rx="12" fill="#f5f0e6"/>
+        <text x="20" y="26" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#17150f">Livingston · Multi-family 6 units · $1.11M</text>
+      </g>
+      <g transform="translate(20, 146)">
+        <text x="0" y="0" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#6e675b">Addresses blurred until you sign</text>
+      </g>
+    </g>
+
+    <!-- Row 4: Reviews + Pipeline -->
+    <g transform="translate(20, 700)">
+      <!-- Reviews -->
+      <rect x="0" y="0" width="540" height="160" rx="16" fill="#fff" stroke="#dcd2c0" stroke-width="1"/>
+      <text x="20" y="30" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" text-transform="uppercase" letter-spacing="1.5" fill="#6e675b">Reviews</text>
+      <text x="20" y="80" font-family="Instrument Serif, Georgia, serif" font-size="48" fill="#f2b01e">★★★★★</text>
+      <text x="20" y="120" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#6e675b">18 requests sent · 7 new 5-star</text>
+    </g>
+
+    <g transform="translate(580, 700)">
+      <!-- Pipeline -->
+      <rect x="0" y="0" width="520" height="160" rx="16" fill="#fff" stroke="#dcd2c0" stroke-width="1"/>
+      <text x="20" y="30" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" text-transform="uppercase" letter-spacing="1.5" fill="#6e675b">Pipeline</text>
+      <g transform="translate(20, 50)">
+        <!-- New -->
+        <text x="0" y="20" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#17150f">New</text>
+        <rect x="80" y="8" width="280" height="10" rx="5" fill="#dcd2c0"/>
+        <rect x="80" y="8" width="252" height="10" rx="5" fill="#5b4bdb"/>
+        <text x="380" y="20" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#17150f" text-anchor="end">90</text>
+      </g>
+      <g transform="translate(20, 80)">
+        <!-- Contacted -->
+        <text x="0" y="20" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#17150f">Contacted</text>
+        <rect x="80" y="8" width="280" height="10" rx="5" fill="#dcd2c0"/>
+        <rect x="80" y="8" width="196" height="10" rx="5" fill="#5b4bdb"/>
+        <text x="380" y="20" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#17150f" text-anchor="end">70</text>
+      </g>
+      <g transform="translate(20, 110)">
+        <!-- Quoted -->
+        <text x="0" y="20" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#17150f">Quoted</text>
+        <rect x="80" y="8" width="280" height="10" rx="5" fill="#dcd2c0"/>
+        <rect x="80" y="8" width="126" height="10" rx="5" fill="#5b4bdb"/>
+        <text x="380" y="20" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#17150f" text-anchor="end">45</text>
+      </g>
+      <g transform="translate(20, 140)">
+        <!-- Won -->
+        <text x="0" y="20" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#17150f">Won</text>
+        <rect x="80" y="8" width="280" height="10" rx="5" fill="#dcd2c0"/>
+        <rect x="80" y="8" width="62" height="10" rx="5" fill="#1f8a5b"/>
+        <text x="380" y="20" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#1f8a5b" text-anchor="end">22</text>
+      </g>
+    </g>
+  </g>
+</svg>

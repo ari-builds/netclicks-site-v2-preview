@@ -10,6 +10,7 @@ const isFullyOutOfViewport = (el) => {
   const rect = el.getBoundingClientRect();
   return rect.bottom <= 0 || rect.top >= window.innerHeight;
 };
+// Use actual viewport (no rootMargin) for accurate re-entry detection in both directions
 const io = new IntersectionObserver(es => {
   es.forEach(e => {
     const target = e.target._t || e.target;
@@ -19,7 +20,7 @@ const io = new IntersectionObserver(es => {
       target.classList.remove('in');
     }
   });
-}, {threshold: 0.12});
+}, {threshold: 0.01, rootMargin: '0px'});
 $$('.reveal,.rv,.bars,.curve,.map,.gauge').forEach(el => {
   if (prefersReducedMotion) el.classList.add('in');
   else io.observe(el);
@@ -30,6 +31,17 @@ $$('.clip').forEach(el => {
   if (prefersReducedMotion) el.classList.add('in');
   else io.observe(p);
 });
+// Initial reveal for elements already in view
+setTimeout(() => {
+  $$('.reveal,.rv,.bars,.curve,.map,.gauge,.clip').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) el.classList.add('in');
+  });
+}, 1200);
+// Failsafe: reveal all after 3s
+setTimeout(() => {
+  $$('.reveal,.rv,.bars,.curve,.map,.gauge,.clip').forEach(el => el.classList.add('in'));
+}, 3000);
 $$('[data-count]').forEach(el=>{const o=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;o.disconnect();const end=+el.dataset.count;let t0=null;const step=ts=>{t0??=ts;const p=Math.min(1,(ts-t0)/1500);el.textContent=Math.round(end*easeO(p)).toLocaleString()+(el.dataset.suf||'');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});o.observe(el)});
 
 /* 2. REBUILD: a photo (or screenshot) is built from a blueprint. Tiles fly in as line art, then colour rises from the foundation. */

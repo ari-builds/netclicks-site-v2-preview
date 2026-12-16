@@ -4,7 +4,11 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,easeO=t=>1-Math.pow(1-t,3);
 const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 
-/* 1. reveal (observes the parent for clipped images, which IntersectionObserver cannot see) - replays in both directions */
+/* 1. reveal (observes the parent for clipped images, which IntersectionObserver cannot see) - replays in both directions
+ * Enter observer: rootMargin '0px 0px -10% 0px' (early trigger at 90% viewport line).
+ * Exit observer: no rootMargin → fires only when element FULLY leaves viewport (top OR bottom),
+ * so the class is always removed when fully out and re-added on re-entry in BOTH directions.
+ * Content never hidden while any part is on screen; respects prefers-reduced-motion. */
 (function(){
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isFullyOutOfViewport = (el) => {
@@ -15,28 +19,31 @@ const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
     const rect = el.getBoundingClientRect();
     return rect.top < window.innerHeight && rect.bottom > 0 && rect.left < window.innerWidth && rect.right > 0;
   };
-  // Use rootMargin for earlier triggers, but 0 for accurate re-entry detection in both directions
-  const io = new IntersectionObserver(es => {
+  // ENTER observer: early trigger at 90% viewport line
+  const enterIO = new IntersectionObserver(es => {
     es.forEach(e => {
       const target = e.target._t || e.target;
-      if (e.isIntersecting) {
-        target.classList.add('in');
-      } else if (isFullyOutOfViewport(target)) {
-        target.classList.remove('in');
-      }
+      if (e.isIntersecting) target.classList.add('in');
     });
   }, {threshold: 0, rootMargin: '0px 0px -10% 0px'});
+  // EXIT observer: fires ONLY when element fully leaves viewport (top OR bottom)
+  const exitIO = new IntersectionObserver(es => {
+    es.forEach(e => {
+      const target = e.target._t || e.target;
+      if (!e.isIntersecting) target.classList.remove('in');
+    });
+  }, {threshold: 0});
 
   const revealSelectors = '.reveal,.rv,.bars,.curve,.map,.gauge,.letter,.flip,.city,.review-card,.st,.lane,.proof-main,.offer,.plat .rv,.pv,.tz a,.wall,.col,.ask,.founder,.apply,.steps li';
   $$(revealSelectors).forEach(el => {
     if (prefersReducedMotion) el.classList.add('in');
-    else io.observe(el);
+    else { enterIO.observe(el); exitIO.observe(el); }
   });
   $$('.clip').forEach(el => {
     const p = el.parentElement;
     p._t = el;
     if (prefersReducedMotion) el.classList.add('in');
-    else io.observe(p);
+    else { enterIO.observe(p); exitIO.observe(p); }
   });
   // Immediate check for elements already in view
   setTimeout(() => {
@@ -50,6 +57,8 @@ const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
     $$(revealSelectors).forEach(el => {
       if (isInViewport(el) && !el.classList.contains('in')) {
         el.classList.add('in');
+      } else if (isFullyOutOfViewport(el) && el.classList.contains('in')) {
+        el.classList.remove('in');
       }
     });
   }

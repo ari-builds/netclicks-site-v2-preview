@@ -45,8 +45,7 @@ const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
     });
   }, 0);
 
-  // Scroll fallback - throttled: ensure elements in viewport always have .in class
-  let scrollFallbackTimer = null;
+  // Scroll fallback - runs synchronously on scroll for immediate effect
   function scrollFallback() {
     $$(revealSelectors).forEach(el => {
       if (isInViewport(el) && !el.classList.contains('in')) {
@@ -54,13 +53,7 @@ const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
       }
     });
   }
-  window.addEventListener('scroll', () => {
-    if (scrollFallbackTimer) return;
-    scrollFallbackTimer = requestAnimationFrame(() => {
-      scrollFallback();
-      scrollFallbackTimer = null;
-    });
-  }, { passive: true });
+  window.addEventListener('scroll', scrollFallback, { passive: true });
 })();
 
 /* Count-up numbers */

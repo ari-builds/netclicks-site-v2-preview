@@ -4,10 +4,32 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,easeO=t=>1-Math.pow(1-t,3);
 const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 
-/* 1. reveal (observes the parent for clipped images, which IntersectionObserver cannot see) */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){(e.target._t||e.target).classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-$$('.reveal,.rv,.bars,.curve,.map,.gauge').forEach(el=>io.observe(el));
-$$('.clip').forEach(el=>{const p=el.parentElement;p._t=el;io.observe(p)});
+/* 1. reveal (observes the parent for clipped images, which IntersectionObserver cannot see) - replays in both directions */
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isFullyOutOfViewport = (el) => {
+  const rect = el.getBoundingClientRect();
+  return rect.bottom <= 0 || rect.top >= window.innerHeight;
+};
+const io = new IntersectionObserver(es => {
+  es.forEach(e => {
+    const target = e.target._t || e.target;
+    if (e.isIntersecting) {
+      target.classList.add('in');
+    } else if (isFullyOutOfViewport(target)) {
+      target.classList.remove('in');
+    }
+  });
+}, {threshold: 0.12});
+$$('.reveal,.rv,.bars,.curve,.map,.gauge').forEach(el => {
+  if (prefersReducedMotion) el.classList.add('in');
+  else io.observe(el);
+});
+$$('.clip').forEach(el => {
+  const p = el.parentElement;
+  p._t = el;
+  if (prefersReducedMotion) el.classList.add('in');
+  else io.observe(p);
+});
 $$('[data-count]').forEach(el=>{const o=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;o.disconnect();const end=+el.dataset.count;let t0=null;const step=ts=>{t0??=ts;const p=Math.min(1,(ts-t0)/1500);el.textContent=Math.round(end*easeO(p)).toLocaleString()+(el.dataset.suf||'');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});o.observe(el)});
 
 /* 2. REBUILD: a photo (or screenshot) is built from a blueprint. Tiles fly in as line art, then colour rises from the foundation. */

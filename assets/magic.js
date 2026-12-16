@@ -5,42 +5,51 @@ const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(
 const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 
 /* 1. reveal (observes the parent for clipped images, which IntersectionObserver cannot see) - replays in both directions */
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const isFullyOutOfViewport = (el) => {
-  const rect = el.getBoundingClientRect();
-  return rect.bottom <= 0 || rect.top >= window.innerHeight;
-};
-// Use actual viewport (no rootMargin) for accurate re-entry detection in both directions
-const io = new IntersectionObserver(es => {
-  es.forEach(e => {
-    const target = e.target._t || e.target;
-    if (e.isIntersecting) {
-      target.classList.add('in');
-    } else if (isFullyOutOfViewport(target)) {
-      target.classList.remove('in');
-    }
+(function(){
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isFullyOutOfViewport = (el) => {
+    const rect = el.getBoundingClientRect();
+    return rect.bottom <= 0 || rect.top >= window.innerHeight;
+  };
+  // Use rootMargin for earlier triggers, but 0 for accurate re-entry detection in both directions
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      const target = e.target._t || e.target;
+      if (e.isIntersecting) {
+        target.classList.add('in');
+      } else if (isFullyOutOfViewport(target)) {
+        target.classList.remove('in');
+      }
+    });
+  }, {threshold: 0, rootMargin: '0px 0px -10% 0px'});
+
+  $$('.reveal,.rv,.bars,.curve,.map,.gauge,.letter,.flip,.city,.review-card,.st,.lane,.proof-main,.offer,.plat .rv,.pv,.tz a,.wall,.col,.ask,.founder,.apply,.steps li').forEach(el => {
+    if (prefersReducedMotion) el.classList.add('in');
+    else io.observe(el);
   });
-}, {threshold: 0.02, rootMargin: '0px 0px -8% 0px'});
-$$('.reveal,.rv,.bars,.curve,.map,.gauge,.letter,.flip,.city,.review-card,.st,.lane,.proof-main,.offer,.plat .rv,.pv,.tz a,.wall,.col,.ask,.founder,.apply,.steps li').forEach(el => {
-  if (prefersReducedMotion) el.classList.add('in');
-  else io.observe(el);
-});
-$$('.clip').forEach(el => {
-  const p = el.parentElement;
-  p._t = el;
-  if (prefersReducedMotion) el.classList.add('in');
-  else io.observe(p);
-});
-// Immediate check for elements already in view
-setTimeout(() => {
-  document.querySelectorAll('.reveal,.rv,.bars,.curve,.map,.gauge,.letter,.flip,.city,.review-card,.st,.lane,.proof-main,.offer,.plat .rv,.pv,.tz a,.wall,.col,.ask,.founder,.apply,.steps li').forEach(el => {
-    const r = el.getBoundingClientRect();
-    if (r.top < innerHeight && r.bottom > 0) el.classList.add('in');
+  $$('.clip').forEach(el => {
+    const p = el.parentElement;
+    p._t = el;
+    if (prefersReducedMotion) el.classList.add('in');
+    else io.observe(p);
   });
-}, 0);
+  // Immediate check for elements already in view
+  setTimeout(() => {
+    document.querySelectorAll('.reveal,.rv,.bars,.curve,.map,.gauge,.letter,.flip,.city,.review-card,.st,.lane,.proof-main,.offer,.plat .rv,.pv,.tz a,.wall,.col,.ask,.founder,.apply,.steps li').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) el.classList.add('in');
+    });
+  }, 0);
+})();
+
+/* Count-up numbers */
 $$('[data-count]').forEach(el=>{const o=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;o.disconnect();const end=+el.dataset.count;let t0=null;const step=ts=>{t0??=ts;const p=Math.min(1,(ts-t0)/1500);el.textContent=Math.round(end*easeO(p)).toLocaleString()+(el.dataset.suf||'');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});o.observe(el)});
 
-/* 2. REBUILD: a photo (or screenshot) is built from a blueprint. Tiles fly in as line art, then colour rises from the foundation. */
+/* Scroll timeline */
+$$('.tl').forEach(tl=>{const fill=$('.fill',tl),its=$$('.it',tl);const f=()=>{const r=tl.getBoundingClientRect(),mid=innerHeight*.6;fill.style.height=cl((mid-r.top)/r.height)*100+'%';its.forEach(it=>it.classList.toggle('on',it.getBoundingClientRect().top<mid))};addEventListener('scroll',f,{passive:true});f()});
+/* 3. range before/after with idle wiggle */
+$$('.ba2').forEach(b=>{const r=$('input',b);let idle=true,t0=performance.now();r.oninput=()=>{idle=false;b.style.setProperty('--p',r.value+'%')};const lp=t=>{if(idle){const v=50+30*Math.sin((t-t0)/1300);b.style.setProperty('--p',v+'%');r.value=v}requestAnimationFrame(lp)};requestAnimationFrame(lp)});
+/* 4. REBUILD: a photo (or screenshot) is built from a blueprint. Tiles fly in as line art, then colour rises from the foundation. */
 $$('.rebuild').forEach(box=>{
   const cv=$('canvas',box),ctx=cv.getContext('2d'),A=new Image(),B=new Image();let ok=0;
   const stages=($('.rb-stages',box)||{children:[]}).children,mo=$('.rb-month',box),bar=$('.rb-bar i',box);
@@ -66,7 +75,6 @@ $$('.rebuild').forEach(box=>{
   function frame(){cur+=(tgt-cur)*.14;if(Math.abs(tgt-cur)<.0005)cur=tgt;if(ok>=2)draw(cur);requestAnimationFrame(frame)}
   function onS(){const r=box.getBoundingClientRect(),span=r.height-innerHeight*.9;tgt=cl(-r.top/Math.max(1,span))}
   addEventListener('scroll',onS,{passive:true});addEventListener('resize',()=>{resize();onS()});onS();requestAnimationFrame(frame)});
-
 /* 3. WALKTHROUGH: scroll walks you room to room with a moving dot on the plan */
 $$('.walk').forEach(w=>{const fr=$$('.wf',w),dot=$('.wdot',w),rooms=$$('.wroom',w),name=$('.wname',w),cap=$('.wcap',w),pts=fr.map(f=>[+f.dataset.x,+f.dataset.y]);
   function upd(){const r=w.getBoundingClientRect(),span=r.height-innerHeight;let p=cl(-r.top/Math.max(1,span))*(fr.length-.001);const i=Math.floor(p),f=p-i;
@@ -75,10 +83,7 @@ $$('.walk').forEach(w=>{const fr=$$('.wf',w),dot=$('.wdot',w),rooms=$$('.wroom',
     const cur=f>.5&&i+1<fr.length?i+1:i;rooms.forEach((rm,k)=>rm.classList.toggle('on',k===cur));name.textContent=fr[cur].dataset.name;cap.textContent=fr[cur].dataset.cap;
     $('.wbar i',w).style.width=(p/fr.length*100)+'%'}
   addEventListener('scroll',upd,{passive:true});upd()});
-
 /* 4. scroll timeline */
 $$('.tl').forEach(tl=>{const fill=$('.fill',tl),its=$$('.it',tl);const f=()=>{const r=tl.getBoundingClientRect(),mid=innerHeight*.6;fill.style.height=cl((mid-r.top)/r.height)*100+'%';its.forEach(it=>it.classList.toggle('on',it.getBoundingClientRect().top<mid))};addEventListener('scroll',f,{passive:true});f()});
-/* 6. range before/after with idle wiggle */
-$$('.ba2').forEach(b=>{const r=$('input',b);let idle=true,t0=performance.now();r.oninput=()=>{idle=false;b.style.setProperty('--p',r.value+'%')};const lp=t=>{if(idle){const v=50+30*Math.sin((t-t0)/1300);b.style.setProperty('--p',v+'%');r.value=v}requestAnimationFrame(lp)};requestAnimationFrame(lp)});
 /* 5. count-up bars etc handled by CSS; lightbox helper */
 })();

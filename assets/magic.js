@@ -11,6 +11,10 @@ const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
     const rect = el.getBoundingClientRect();
     return rect.bottom <= 0 || rect.top >= window.innerHeight;
   };
+  const isInViewport = (el) => {
+    const rect = el.getBoundingClientRect();
+    return rect.top < window.innerHeight && rect.bottom > 0 && rect.left < window.innerWidth && rect.right > 0;
+  };
   // Use rootMargin for earlier triggers, but 0 for accurate re-entry detection in both directions
   const io = new IntersectionObserver(es => {
     es.forEach(e => {
@@ -23,7 +27,8 @@ const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
     });
   }, {threshold: 0, rootMargin: '0px 0px -10% 0px'});
 
-  $$('.reveal,.rv,.bars,.curve,.map,.gauge,.letter,.flip,.city,.review-card,.st,.lane,.proof-main,.offer,.plat .rv,.pv,.tz a,.wall,.col,.ask,.founder,.apply,.steps li').forEach(el => {
+  const revealSelectors = '.reveal,.rv,.bars,.curve,.map,.gauge,.letter,.flip,.city,.review-card,.st,.lane,.proof-main,.offer,.plat .rv,.pv,.tz a,.wall,.col,.ask,.founder,.apply,.steps li';
+  $$(revealSelectors).forEach(el => {
     if (prefersReducedMotion) el.classList.add('in');
     else io.observe(el);
   });
@@ -35,11 +40,27 @@ const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
   });
   // Immediate check for elements already in view
   setTimeout(() => {
-    document.querySelectorAll('.reveal,.rv,.bars,.curve,.map,.gauge,.letter,.flip,.city,.review-card,.st,.lane,.proof-main,.offer,.plat .rv,.pv,.tz a,.wall,.col,.ask,.founder,.apply,.steps li').forEach(el => {
-      const r = el.getBoundingClientRect();
-      if (r.top < innerHeight && r.bottom > 0) el.classList.add('in');
+    $$(revealSelectors).forEach(el => {
+      if (isInViewport(el)) el.classList.add('in');
     });
   }, 0);
+
+  // Scroll fallback - throttled: ensure elements in viewport always have .in class
+  let scrollFallbackTimer = null;
+  function scrollFallback() {
+    $$(revealSelectors).forEach(el => {
+      if (isInViewport(el) && !el.classList.contains('in')) {
+        el.classList.add('in');
+      }
+    });
+  }
+  window.addEventListener('scroll', () => {
+    if (scrollFallbackTimer) return;
+    scrollFallbackTimer = requestAnimationFrame(() => {
+      scrollFallback();
+      scrollFallbackTimer = null;
+    });
+  }, { passive: true });
 })();
 
 /* Count-up numbers */
@@ -79,7 +100,7 @@ $$('.rebuild').forEach(box=>{
 $$('.walk').forEach(w=>{const fr=$$('.wf',w),dot=$('.wdot',w),rooms=$$('.wroom',w),name=$('.wname',w),cap=$('.wcap',w),pts=fr.map(f=>[+f.dataset.x,+f.dataset.y]);
   function upd(){const r=w.getBoundingClientRect(),span=r.height-innerHeight;let p=cl(-r.top/Math.max(1,span))*(fr.length-.001);const i=Math.floor(p),f=p-i;
     fr.forEach((el,k)=>{const d=k-p;el.style.opacity=k===i?1-Math.max(0,f-.7)/.3:(k===i+1?Math.max(0,f-.7)/.3:0);el.firstElementChild.style.transform='scale('+(1.02+cl(1-Math.abs(d),0,1)*.1+f*(k===i?.05:0))+') translate('+((k===i?-f:1-f)*18)+'px,0)'});
-    const a=pts[i],b=pts[Math.min(i+1,pts.length-1)],t=ease(cl(f*1.4));dot.style.left=(a[0]+(b[0]-a[0])*t)+'%';dot.style.top=(a[1]+(b[1]-a[1])*t)+'%';
+    const a=pts[i],b=pts[Math.min(i+1,pts.length-1)],t=ease(cl(f*1.4));dot.style.left=(a[0]+(b[0]-a[0])*t)+'%';dot.style.top=(a[1]+(b[1]-a[1]*t))+'%';
     const cur=f>.5&&i+1<fr.length?i+1:i;rooms.forEach((rm,k)=>rm.classList.toggle('on',k===cur));name.textContent=fr[cur].dataset.name;cap.textContent=fr[cur].dataset.cap;
     $('.wbar i',w).style.width=(p/fr.length*100)+'%'}
   addEventListener('scroll',upd,{passive:true});upd()});

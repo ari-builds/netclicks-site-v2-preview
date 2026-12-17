@@ -43,7 +43,7 @@ async function go(){if(!valid()){err.textContent='Fill in the required fields.';
  if(i<Q.length-1){show(step(i,1));return}
  const el=qs[i],val=n=>el.querySelector(`[name="${n}"]`).value.trim();A['Where you work']=val('Where you work');A['Website']=val('Website');
  const p=plan().map(k=>ITEMS[k][1]);next.disabled=true;next.textContent='Sending…';
- const payload={name:val('name'),business:val('business'),phone:val('phone'),email:val('email'),company_fax:val('company_fax'),answers:A,recommendation:p.join(', ')+' | '+price()};
+ const utm=(window.ncUtm?window.ncUtm():null);const payload={name:val('name'),business:val('business'),phone:val('phone'),email:val('email'),company_fax:val('company_fax'),answers:A,recommendation:p.join(', ')+' | '+price(),utm:utm};
  try{const r=await fetch('https://superagent-bd01ce0e.base44.app/functions/siteLead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const j=await r.json();if(!r.ok)throw new Error(j.error||'x')}
  catch(e){next.disabled=false;next.textContent='Try again →';err.innerHTML='That didn’t send. Email <a href="mailto:netclicksbyari@gmail.com">netclicksbyari@gmail.com</a>.';return}
  document.getElementById('res').innerHTML=`<svg class="done-ck" viewBox="0 0 84 84"><circle cx="42" cy="42" r="38" pathLength="1"/><path d="M26 43l11 11 21-23" pathLength="1"/></svg><h2 style="text-align:center">Thanks, ${payload.name.split(' ')[0]}. Your plan is in.</h2><p class="hint" style="text-align:center">Ari will look at your business and confirm it on a quick weekend call. You’ll hear back within 2 days at ${payload.phone||payload.email}.</p>`;if(window.gprefCard)document.getElementById('res').insertAdjacentHTML('beforeend',window.gprefCard());

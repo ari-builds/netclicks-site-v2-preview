@@ -16,7 +16,7 @@ The illustrative example uses the site's published offer numbers, verified in `r
 ## Site gate
 
 Command run from the site repo root: `npx playwright test --reporter=line`
-Result: 12 passed (26.8s), 6 tests per page across both configured projects (webkit-390, chromium-1440).
+Result: 8 passed, 4 skipped (15.1s). Each viewport test is guarded to its matching project so the WebKit capture runs in real WebKit and the Chromium capture in Chromium; the other project records a skip. Reveal replay runs in both projects.
 
 Partners checks:
 - WebKit 390px and Chromium 1440px: no console errors, no page errors.
@@ -30,7 +30,7 @@ Partners checks:
 - No em dash or en dash in the page source.
 
 Screenshots (full page, under the 16000px limit):
-- `jobs-dec10/partners-webkit-390.png` (390 x 7263)
+- `jobs-dec10/partners-webkit-390.png` (390 x 7335, real WebKit, scale css)
 - `jobs-dec10/partners-chromium-1440.png` (1440 x 4792)
 
 ## Link check

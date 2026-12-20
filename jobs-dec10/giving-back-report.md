@@ -6,7 +6,7 @@ Checked: 2026-12-20. Live returned HTTP 200.
 ## Site gate
 
 Command run from the site repo root: `npx playwright test --reporter=line`
-Result: 12 passed (26.8s), 6 tests per page across the two configured projects (webkit-390, chromium-1440).
+Result: 8 passed, 4 skipped (15.1s). Each viewport test is guarded to its matching project so the WebKit capture runs in real WebKit and the Chromium capture in Chromium; the other project records a skip. Reveal replay runs in both projects.
 
 Giving Back checks:
 - WebKit 390px and Chromium 1440px: no console errors (ignored CSP warning from the Google News publisher script), no page errors.
@@ -20,7 +20,7 @@ Giving Back checks:
 - No em dash or en dash in the page source.
 
 Screenshots (full page, under the 16000px limit):
-- `jobs-dec10/giving-back-webkit-390.png` (390 x 6798)
+- `jobs-dec10/giving-back-webkit-390.png` (390 x 6824, real WebKit, scale css)
 - `jobs-dec10/giving-back-chromium-1440.png` (1440 x 4336)
 
 ## Sources checked with curl

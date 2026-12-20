@@ -8,7 +8,8 @@ async function expectNoErrors(page, errors) {
 }
 
 test.describe('Partners page', () => {
-  test('WebKit 390px - content, offer terms, icons, no console errors', async ({ page }) => {
+  test('WebKit 390px - content, offer terms, icons, no console errors', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'webkit-390', 'Runs in the webkit-390 project only');
     const errors = [];
     page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
     page.on('pageerror', err => errors.push(err.message));
@@ -59,10 +60,11 @@ test.describe('Partners page', () => {
     // Clean full-page capture (hide fixed chat/preferred-source widgets so they do not overlap content in stitched image)
     await page.addStyleTag({ content: '.cw,.gpref{display:none!important}' });
     await page.evaluate(() => document.fonts.ready);
-    await page.screenshot({ path: 'jobs-dec10/partners-webkit-390.png', fullPage: true });
+    await page.screenshot({ path: 'jobs-dec10/partners-webkit-390.png', fullPage: true, scale: 'css' });
   });
 
-  test('Chromium 1440px - content, nav state, icons, no console errors', async ({ page }) => {
+  test('Chromium 1440px - content, nav state, icons, no console errors', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'chromium-1440', 'Runs in the chromium-1440 project only');
     const errors = [];
     page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
     page.on('pageerror', err => errors.push(err.message));
@@ -94,7 +96,7 @@ test.describe('Partners page', () => {
 
     await page.addStyleTag({ content: '.cw,.gpref{display:none!important}' });
     await page.evaluate(() => document.fonts.ready);
-    await page.screenshot({ path: 'jobs-dec10/partners-chromium-1440.png', fullPage: true });
+    await page.screenshot({ path: 'jobs-dec10/partners-chromium-1440.png', fullPage: true, scale: 'css' });
   });
 
   test('Reveal animation replays in both scroll directions', async ({ page }) => {

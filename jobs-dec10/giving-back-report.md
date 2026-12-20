@@ -1,60 +1,35 @@
-# Giving Back Page - Test Report
+# Giving Back Page: Test and Source Report
 
-## Summary
-- **Page**: https://ari-builds.github.io/netclicks-site-v2-preview/giving-back.html
-- **Status**: ✅ All tests passed
-- **Date**: 2026-12-15
+Page: https://ari-builds.github.io/netclicks-site-v2-preview/giving-back.html
+Checked: 2026-12-20. Live returned HTTP 200.
 
-## Test Results
+## Site gate
 
-### WebKit 390px (Mobile)
-- ✅ No console errors (ignored CSP warning from Google News iframe)
-- ✅ Key elements visible: h1, Three programs, program cards, local sponsors, Westford, Tyngsborough, Academy of Notre Dame
-- ✅ External links present: free-filipino-business-sites, local-sponsor-sites
-- ✅ Apply section visible
-- ✅ Screenshot: `giving-back-webkit-390.png`
+Command run from the site repo root: `npx playwright test --reporter=line`
+Result: 12 passed (26.8s), 6 tests per page across the two configured projects (webkit-390, chromium-1440).
 
-### Chromium 1440px (Desktop)
-- ✅ No console errors (ignored CSP warning from Google News iframe)
-- ✅ Key elements visible: h1, Three programs, program cards, local sponsors, Westford, Tyngsborough, Academy of Notre Dame
-- ✅ External links present: free-filipino-business-sites, local-sponsor-sites
-- ✅ Apply section visible
-- ✅ No overlapping elements detected
-- ✅ Screenshot: `giving-back-chromium-1440.png`
+Giving Back checks:
+- WebKit 390px and Chromium 1440px: no console errors (ignored CSP warning from the Google News publisher script), no page errors.
+- Hero, Three programs, program cards, Local sponsors, Westford, Tyngsborough and Academy of Notre Dame are visible.
+- Program links return 200: free-filipino-business-sites, local-sponsor-sites, mailto nonprofit request.
+- Apply section and "Nonprofits: email" text are visible; Nonprofit apply button has a working mailto href.
+- Icon kit: every `svg.ic use` resolves to a defined `symbol` in the inline sprite (more than 15 icons); no emoji characters anywhere in the file.
+- Mobile menu opens via `.nc-burger` and closes via `.nc-menu__close`.
+- Under reduced motion, every `.rv` element renders at opacity 1 (no blank sections).
+- Reveal animation replay test: `.apply.rv` gains `in` in view, loses `in` when scrolled fully out, and regains `in` on re-entry.
+- No em dash or en dash in the page source.
 
-## Page Content Verification
+Screenshots (full page, under the 16000px limit):
+- `jobs-dec10/giving-back-webkit-390.png` (390 x 6798)
+- `jobs-dec10/giving-back-chromium-1440.png` (1440 x 4336)
 
-The page includes all required elements:
+## Sources checked with curl
 
-1. **Three Programs** section with cards linking to:
-   - Filipino-owned businesses (US/Canada) → https://ari-builds.github.io/free-filipino-business-sites/
-   - Massachusetts businesses (Westford/Tyngsborough sponsors) → https://ari-builds.github.io/local-sponsor-sites/
-   - Nonprofits (MA, Asian-led, high-school-led; Academy of Notre Dame sponsor) → contact form
+- https://ari-builds.github.io/free-filipino-business-sites/ (200): free sites for Filipino-owned businesses in the US and Canada; $0 to build; domain about $12 a year paid to the domain company in the owner's name; bakery, store, salon, kitchen or contracting crew; hosting free while the site is up; optional Local SEO, AI search visibility and review requests by text; no contract; owner owns the site.
+- https://ari-builds.github.io/local-sponsor-sites/ (200): Scott's Tree & Landscape, Turf King Landscaping, MacCo Services, Jamesco Development; local businesses that support Westford and Tyngsboro.
+- https://www.notredameacademy.org/ (200): Academy of Notre Dame, Tyngsborough, MA.
+- Program scope (Filipino-owned, Massachusetts businesses, MA/Asian-led/high-school-led nonprofits) comes from the task brief and the prior version of this page in the site repo history.
 
-2. **How it works** - Simple, no surprises explanation
+## Link check
 
-3. **Local sponsors** - Three sponsor cards:
-   - Westford (Scott's Tree & Landscape, Turf King, MacCo, Jamesco)
-   - Tyngsborough (same sponsors)
-   - Academy of Notre Dame (Asian-led and high-school-led nonprofits)
-
-4. **Who qualifies** - Detailed eligibility for each program
-
-5. **Apply** - Simple apply form spot with links to external programs and email for nonprofits
-
-6. **FAQ** - 6 common questions answered
-
-## Design Compliance
-- ✅ Mobile-first responsive design
-- ✅ Chris Miller menu preserved (header navigation, mobile menu)
-- ✅ NetClicks voice: plain, direct, no em dashes, no buzzwords
-- ✅ No invented counts/numbers
-- ✅ Warm, simple nonprofit-arm styling
-- ✅ Uses existing NetClicks design system (colors, typography, components)
-
-## Screenshots
-- `jobs-dec10/giving-back-webkit-390.png` - Mobile view (390px)
-- `jobs-dec10/giving-back-chromium-1440.png` - Desktop view (1440px)
-
-## Live URL
-https://ari-builds.github.io/netclicks-site-v2-preview/giving-back.html
+All href/src links on both tested pages returned HTTP 200 with curl (see siteV2finish-report.md for the full list). The two exceptions are the intentionally skipped bare preconnect hints (fonts.googleapis.com, fonts.gstatic.com) and mailto links, which open a mail client.

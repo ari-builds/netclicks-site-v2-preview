@@ -1,0 +1,10 @@
+/* NetClicks icon kit.
+   Master sprite: assets/icons.svg (symbols, 24x24 grid, stroke, currentColor).
+   The same sprite is inlined at the top of each page body so icons render
+   everywhere (http, https and file://). Icon shapes derived from Lucide (ISC). */
+
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:-.14em;flex:none}
+.ick{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--ink);color:var(--paper);font-size:22px;flex:none}
+.ick.line{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.ick.soft{background:var(--paper2);color:var(--ink)}
+.vals .ick,.wh .ick{margin-bottom:12px}
